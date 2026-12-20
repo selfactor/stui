@@ -121,7 +121,7 @@ test("start failures print the install hint for download errors", () => {
   assert.match(output, /stui install hint:/);
   assert.match(
     output,
-    /https:\/\/github\.com\/selfactor\/Stui\/blob\/main\/docs\/INSTALL\.md#npm-binary-download-times-out/,
+    /https:\/\/github\.com\/selfactor\/stui\/blob\/main\/docs\/INSTALL\.md#npm-binary-download-times-out/,
   );
 
   logged.length = 0;

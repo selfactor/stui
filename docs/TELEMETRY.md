@@ -562,10 +562,10 @@ The exact owner command is checked into the repository, so the routine query is 
 
 ```sh
 cd telemetry-ingest
-CF_ACCOUNT_ID=... CF_API_TOKEN=... npm run report:active-installs
+CF_ACCOUNT_ID=... CF_API_TOKEN=... pnpm run report:active-installs
 ```
 
-It prints the daily series, a 7-day trend over complete UTC days, the freshness of the newest ingested event, and — with the numbers, in both text and `--json` output — the coverage caveats: clients older than the telemetry feature, opted-out installs, and non-emitting environments (kill switches, fleet workers, offline shutdowns, dropped flushes) are invisible, so every count is a lower bound; and because ids rotate, week-over-week comparisons are not a retention metric. The report's read path is itself tested: the install id appears only inside an aggregate, no payload column is selected, and the wording can never drift into calling the result users. (`npm run report:dau` remains as a compatibility alias for the same report.)
+It prints the daily series, a 7-day trend over complete UTC days, the freshness of the newest ingested event, and — with the numbers, in both text and `--json` output — the coverage caveats: clients older than the telemetry feature, opted-out installs, and non-emitting environments (kill switches, fleet workers, offline shutdowns, dropped flushes) are invisible, so every count is a lower bound; and because ids rotate, week-over-week comparisons are not a retention metric. The report's read path is itself tested: the install id appears only inside an aggregate, no payload column is selected, and the wording can never drift into calling the result users. (`pnpm run report:dau` remains as a compatibility alias for the same report.)
 
 ### What is never collected — the public red-line list
 
@@ -676,9 +676,9 @@ Run these from `telemetry-ingest/`. Offline fixtures are explicitly synthetic
 and establish report arithmetic only:
 
 ```sh
-npm run report:funnel -- --input test/golden/funnel-report-synthetic.json
-npm run report:contributions -- --input test/golden/contributions-synthetic.json
-npm run report:funnel -- --sql --from 2026-10-01T00:00:00Z --to 2026-11-01T00:00:00Z
+pnpm run report:funnel -- --input test/golden/funnel-report-synthetic.json
+pnpm run report:contributions -- --input test/golden/contributions-synthetic.json
+pnpm run report:funnel -- --sql --from 2026-10-01T00:00:00Z --to 2026-11-01T00:00:00Z
 ```
 
 Without `--input` or `--sql`, the funnel report uses the existing operator's

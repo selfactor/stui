@@ -237,7 +237,7 @@ async function check() {
     const fromFile = await readCatalogFile(locale);
     if (!deepEqual(fromDict, fromFile)) {
       fail(
-        `gt-catalog/${locale}.json is out of sync with web/lib/i18n/dictionaries/${locale}/ — run npm run i18n:gt -- export`,
+        `gt-catalog/${locale}.json is out of sync with web/lib/i18n/dictionaries/${locale}/ — run pnpm run i18n:gt -- export`,
       );
     }
     for (const stem of Object.keys(fromFile)) {
@@ -286,7 +286,7 @@ async function validatePinnedCli() {
   try {
     packageJson = JSON.parse(await readFile(packagePath, "utf8"));
   } catch {
-    fail("gt is not installed locally; run npm ci in web/ (this wrapper never downloads packages)");
+    fail("gt is not installed locally; run pnpm install --frozen-lockfile in web/ (this wrapper never downloads packages)");
   }
   if (packageJson.version !== pinnedCli) {
     fail(`expected the locked gt ${pinnedCli} package (found ${packageJson.version})`);
@@ -329,7 +329,7 @@ async function translate() {
   );
   if (result.error) fail(result.error.message);
   if (result.status !== 0) fail(`gt translate exited with status ${result.status ?? "unknown"}`);
-  console.log("gt translate finished — review gt-catalog/*.json then run npm run i18n:gt -- import");
+  console.log("gt translate finished — review gt-catalog/*.json then run pnpm run i18n:gt -- import");
 }
 
 function usage() {

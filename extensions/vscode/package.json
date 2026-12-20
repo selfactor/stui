@@ -193,10 +193,10 @@
     }
   },
   "scripts": {
-    "vscode:prepublish": "npm run compile",
+    "vscode:prepublish": "pnpm run compile",
     "compile": "tsc -p ./",
-    "check": "npm run compile",
-    "test": "npm run compile && node --test out/test/*.test.js",
+    "check": "pnpm run compile",
+    "test": "pnpm run compile && node --test out/test/*.test.js",
     "package": "vsce package --no-dependencies",
     "audit:dependencies": "node scripts/audit-dependencies.mjs"
   },
@@ -205,11 +205,5 @@
     "@types/vscode": "1.96.0",
     "@vscode/vsce": "^4.0.0",
     "typescript": "^5.9.3"
-  },
-  "overrides": {
-    "@azure/identity": {
-      "@azure/msal-node": "^7.1.2"
-    },
-    "minimatch": "^11.0.8"
   }
 }

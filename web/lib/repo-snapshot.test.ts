@@ -120,7 +120,7 @@ describe("the GitHub snapshot the site refreshes itself", () => {
     const worker = readFileSync(new URL("../worker.ts", import.meta.url), "utf8");
     const deploy = readFileSync(new URL("../../.github/workflows/web.yml", import.meta.url), "utf8");
     expect(worker).toContain("runRepoStatsRefresh(agentEnv)");
-    expect(deploy).toContain("npm run sync:repo-stats");
+    expect(deploy).toContain("pnpm run sync:repo-stats");
     expect(isRepoSnapshot(buildSnapshot)).toBe(true);
   });
 });

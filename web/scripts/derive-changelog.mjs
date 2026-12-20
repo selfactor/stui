@@ -5,7 +5,7 @@
  * /changelog, /changelog/<version> and the docs release-truth band render the
  * real release record, never a hand-typed copy.
  *
- * Runs at `npm run prebuild`, `npm run dev` and in the vitest global setup.
+ * Runs at `pnpm run prebuild`, `pnpm run dev` and in the vitest global setup.
  * The output is NOT tracked (web/.gitignore): a committed copy raced between
  * merges — two PRs that each added a CHANGELOG line each regenerated it
  * against their own base, git merged both to a stale item count, and main

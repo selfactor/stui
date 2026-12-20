@@ -308,10 +308,10 @@ Selfactor TUI 没有恢复出厂设置命令，因此本文档也不会声称有
 
 ```sh
 cd telemetry-ingest
-CF_ACCOUNT_ID=... CF_API_TOKEN=... npm run report:active-installs
+CF_ACCOUNT_ID=... CF_API_TOKEN=... pnpm run report:active-installs
 ```
 
-它打印每日序列、完整 UTC 日上的 7 天趋势、最新摄入事件的时效性，以及——连同数字，在文本和 `--json` 输出中都有的——覆盖率注意事项：比遥测功能更老的客户端、选择退出的安装、不发送的环境（终止开关、fleet worker、离线关机、被丢弃的 flush）都是不可见的，因此每个计数都是下界；又因为 id 会轮换，周与周的比较不是留存指标。报告的读取路径本身也经过测试：安装 id 只出现在聚合内部，不选择任何 payload 列，措辞也绝不会漂移成把结果称为用户。（`npm run report:dau` 仍是同一报告的兼容别名。）
+它打印每日序列、完整 UTC 日上的 7 天趋势、最新摄入事件的时效性，以及——连同数字，在文本和 `--json` 输出中都有的——覆盖率注意事项：比遥测功能更老的客户端、选择退出的安装、不发送的环境（终止开关、fleet worker、离线关机、被丢弃的 flush）都是不可见的，因此每个计数都是下界；又因为 id 会轮换，周与周的比较不是留存指标。报告的读取路径本身也经过测试：安装 id 只出现在聚合内部，不选择任何 payload 列，措辞也绝不会漂移成把结果称为用户。（`pnpm run report:dau` 仍是同一报告的兼容别名。）
 
 ### 绝不收集的内容——公开红线清单
 
@@ -404,9 +404,9 @@ GitHub 首个公开 issue 和首个已合并 PR 群组使用另外的完整公�
 计算，不代表真实流量：
 
 ```sh
-npm run report:funnel -- --input test/golden/funnel-report-synthetic.json
-npm run report:contributions -- --input test/golden/contributions-synthetic.json
-npm run report:funnel -- --sql --from 2026-10-01T00:00:00Z --to 2026-11-01T00:00:00Z
+pnpm run report:funnel -- --input test/golden/funnel-report-synthetic.json
+pnpm run report:contributions -- --input test/golden/contributions-synthetic.json
+pnpm run report:funnel -- --sql --from 2026-10-01T00:00:00Z --to 2026-11-01T00:00:00Z
 ```
 
 不传 `--input` 或 `--sql` 时，漏斗报告通过现有的 `CF_ACCOUNT_ID` 和

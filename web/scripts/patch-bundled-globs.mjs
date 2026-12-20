@@ -133,12 +133,13 @@ const reviewed = [
 ];
 
 export function patchBundledGlobs({ root = resolve(dirname(fileURLToPath(import.meta.url)), '..'), checkOnly = false } = {}) {
-  const lock = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8'));
+  const lock = readFileSync(join(root, '..', 'pnpm-lock.yaml'), 'utf8');
   const pending = [];
   const copies = reviewed.map(entry => {
     const path = 'node_modules/' + entry.package;
     const pkg = JSON.parse(readFileSync(join(root, path, 'package.json'), 'utf8'));
-    if (pkg.name !== entry.package || pkg.version !== entry.version || lock.packages?.[path]?.version !== pkg.version) throw new Error('Unreviewed bundled glob version or lock mismatch: ' + path);
+    const locked = new RegExp('^  ' + entry.package.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '@' + entry.version.replace(/\./g, '\\.') + ':', 'm');
+    if (pkg.name !== entry.package || pkg.version !== entry.version || !locked.test(lock)) throw new Error('Unreviewed bundled glob version or lock mismatch: ' + path);
     const target = join(root, path, entry.file);
     const source = readFileSync(target, 'utf8');
     const hash = digest(source);

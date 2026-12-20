@@ -298,19 +298,19 @@ impl BuiltinModule {
 pub static BUILTIN_MODULES: &[BuiltinModule] = &[
     BuiltinModule {
         id: "harness",
-        source_sha256: "752ee45d5233098b7acfd960358ac9a87b9275b7d3a27ab08d0e5ffb989575e1",
+        source_sha256: "d7300161958d8a99dcb4724822313ac8752e5a07eac959ba43824d96774cec9b",
         tools: &[],
         services: &[],
     },
     BuiltinModule {
         id: "mcp",
-        source_sha256: "f9735707e49e349ee38f791fa3c6f3379fde43cad5044f381f8e313286ea3d39",
+        source_sha256: "2a310baf0d9b355db86dd7550198578e8fc0b7b0fb4db174b853dad808275c97",
         tools: &[],
         services: &[],
     },
     BuiltinModule {
         id: "creator",
-        source_sha256: "6035ac7b20b16f39d671d9f136cd291e3613f320bc8e71344e524727287ea61e",
+        source_sha256: "1ee92277bb3f2c9b3177ae86a454a6dd40d0f796b6c232211461eb7e2c1e6adb",
         tools: &[
             Tier0Tool {
                 name: "cordis_inspect_list",

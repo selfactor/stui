@@ -115,7 +115,7 @@ jobs:
         working-directory: web
     steps:
       # resolve already proved expected_sha equals GITHUB_SHA. Do not
-      # interpolate that SHA into checkout or the npm cache key.
+      # interpolate that SHA into checkout or the pnpm cache key.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           # `check:facts` derives each model's `addedAt` from the commit date
@@ -124,19 +124,20 @@ jobs:
           # date to the tip commit and the committed facts always read as
           # stale; web.yml and ci.yml pin depth 0 for the same reason.
           fetch-depth: 0
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
       - name: Install web dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile --filter stui-web
       - name: Run web tests
-        run: npm test
+        run: pnpm test
       - name: Check exact candidate web surface
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: npm run check
+        run: pnpm run check
 
   regression:
     # Provider-free input to the regression pass in docs/RELEASE_CHECKLIST.md:

@@ -8,7 +8,7 @@
  *      match the current workspace state.
  *
  * Usage:
- *   cd web && npm run check:docs
+ *   cd web && pnpm run check:docs
  *
  * Relies on facts-lib.mjs for version / provider / tool derivation.
  */

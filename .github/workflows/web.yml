@@ -51,20 +51,21 @@ jobs:
               exit 1
             fi
           fi
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-          cache: 'npm'
-          cache-dependency-path: web/package-lock.json
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile --filter stui-web
       - name: Run tests
-        run: npm test
+        run: pnpm test
       - name: Check web surface
         # The shared gate checks committed facts before generating build inputs.
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: npm run check
+        run: pnpm run check
 
   deploy-reminder:
     name: Deployment approval needed
@@ -142,13 +143,14 @@ jobs:
               exit 1
             fi
           fi
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-          cache: 'npm'
-          cache-dependency-path: web/package-lock.json
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile --filter stui-web
       - name: Refresh published release facts
         # Clear CLOUDFLARE_API_TOKEN so only the deploy step sees the Cloudflare credential.
         env:
@@ -167,21 +169,21 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ''
           GITHUB_TOKEN: ${{ github.token }}
-        run: npm run sync:repo-stats
+        run: pnpm run sync:repo-stats
       - name: Record deployed/source drift
         # Read-only and credential-free. A mismatch is the normal state here —
         # it is the gap this run is about to close — so this step reports
         # without gating. The real assertion is the post-deploy verification
         # below, which must observe this exact revision on the public receipt.
-        run: npm run compare:deployed-facts -- --expected-revision "$GITHUB_SHA"
+        run: pnpm run compare:deployed-facts -- --expected-revision "$GITHUB_SHA"
       - name: Check Cloudflare deploy environment
-        run: npm run check:deploy-env
-      # npm's deploy script performs one OpenNext build, then deploys that exact
+        run: pnpm run check:deploy-env
+      # pnpm's deploy script performs one OpenNext build, then deploys that exact
       # bundle. OpenNext populates the remote cache before cf deploy --prebuilt;
       # the bundler has no custom build that could invalidate that cache.
       - name: Build and deploy exact OpenNext bundle
-        run: npm run deploy
+        run: pnpm run deploy
       - name: Verify exact deployed revision
         # The public /api/facts receipt must identify this workflow's exact
         # checkout before the manual deployment run can finish green.
-        run: npm run check:deployed-facts -- --expected-revision "$GITHUB_SHA" --attempts 10 --retry-delay-ms 3000
+        run: pnpm run check:deployed-facts -- --expected-revision "$GITHUB_SHA" --attempts 10 --retry-delay-ms 3000

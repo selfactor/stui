@@ -16,15 +16,16 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: '22'
-          cache: npm
-          cache-dependency-path: pet/package-lock.json
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
       - uses: dtolnay/rust-toolchain@1.100.0
-      - run: npm --prefix pet ci --ignore-scripts
-      - run: npm --prefix pet run check
-      - run: npm --prefix pet run sync
+      - run: pnpm install --frozen-lockfile --ignore-scripts --filter @stui/pet
+      - run: pnpm --filter @stui/pet run check
+      - run: pnpm --filter @stui/pet run sync
       - name: Embedded sources match canonical core
         run: git diff --exit-code -- crates/tui/src/tui/pet_watch/pet-native.js
       # The authored body is checked in five times and nothing kept the copies

@@ -81,10 +81,10 @@ export function checkReleaseDocs(snapshot, release, registry, derived, index, { 
   const problems = [];
   if (!release) return ["the published release is unknown"];
   if (!snapshot || snapshot.format !== RELEASE_DOCS_FORMAT || !Array.isArray(snapshot.topics) || !Array.isArray(snapshot.omitted)) {
-    return ["data/agent-docs.release.json is missing or malformed; run npm run prebuild in a checkout that has the tag"];
+    return ["data/agent-docs.release.json is missing or malformed; run pnpm run prebuild in a checkout that has the tag"];
   }
   if (snapshot.tag !== release.tag) {
-    problems.push(`data/agent-docs.release.json is for ${snapshot.tag}, the published release is ${release.tag}; run npm run prebuild in a checkout that has the tag`);
+    problems.push(`data/agent-docs.release.json is for ${snapshot.tag}, the published release is ${release.tag}; run pnpm run prebuild in a checkout that has the tag`);
   }
   if (snapshot.version !== release.version) problems.push(`snapshot version ${snapshot.version} differs from the published release ${release.version}`);
   for (const topic of snapshot.topics) {
@@ -97,14 +97,14 @@ export function checkReleaseDocs(snapshot, release, registry, derived, index, { 
     if (!covered.has(topic.slug)) problems.push(`docs topic ${topic.slug} is neither in the snapshot nor recorded as omitted`);
   }
   if (index !== undefined && JSON.stringify(index) !== JSON.stringify(releaseDocsIndex(snapshot))) {
-    problems.push("data/agent-docs.release-index.json does not match data/agent-docs.release.json; run npm run prebuild");
+    problems.push("data/agent-docs.release-index.json does not match data/agent-docs.release.json; run pnpm run prebuild");
   }
   if (!derived) {
     if (!allowShallow) {
       problems.push(`tag ${release.tag} is not in this checkout, so data/agent-docs.release.json could not be verified against the tagged documents; fetch tags or pass --allow-shallow / STUI_ALLOW_SHALLOW_CHECKOUT=1`);
     }
   } else if (problems.length === 0 && serializeReleaseDocs(derived) !== serializeReleaseDocs(snapshot)) {
-    problems.push(`data/agent-docs.release.json differs from the documents at ${release.tag}; run npm run prebuild`);
+    problems.push(`data/agent-docs.release.json differs from the documents at ${release.tag}; run pnpm run prebuild`);
   }
   return problems;
 }

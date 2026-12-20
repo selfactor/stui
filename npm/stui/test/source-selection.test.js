@@ -90,7 +90,7 @@ function linuxSelectOptions(overrides = {}) {
 }
 
 async function withoutForcedDownload(callback) {
-  const previousSelfactor TUI = process.env.STUI_FORCE_DOWNLOAD;
+  const previousStui = process.env.STUI_FORCE_DOWNLOAD;
   const previousTui = process.env.DEEPSEEK_TUI_FORCE_DOWNLOAD;
   const previousLegacy = process.env.DEEPSEEK_FORCE_DOWNLOAD;
   delete process.env.STUI_FORCE_DOWNLOAD;
@@ -99,7 +99,7 @@ async function withoutForcedDownload(callback) {
   try {
     return await callback();
   } finally {
-    if (previousSelfactor TUI === undefined) {
+    if (previousStui === undefined) {
       delete process.env.STUI_FORCE_DOWNLOAD;
     } else {
       process.env.STUI_FORCE_DOWNLOAD = previousStui;

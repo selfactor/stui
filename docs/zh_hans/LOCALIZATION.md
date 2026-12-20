@@ -64,7 +64,7 @@
 也能在切换器里选中，只是带一个可见的 `(partial)` 标记；它们的词典
 （`web/lib/i18n/dictionaries/<code>/`）覆盖共用的界面框架
 （masthead、nav、mobile menu、theme toggle、live ticker、footer、switcher）和首页。
-这些词典由 `npm run check:locales` 与 `web/lib/i18n/dictionaries.test.ts` 要求
+这些词典由 `pnpm --filter stui-web run check:locales` 与 `web/lib/i18n/dictionaries.test.ts` 要求
 与英文参照键完全对等。这个范围之外的一切都渲染英文页面文案——这是有意设计的回退，
 屏幕上绝不会出现词典的键名。
 
@@ -77,7 +77,7 @@
 
 **网站/文档翻译流水线（General Translation CLI，2026-08-28）。** 运行时仍然是上面的
 词典——不要在它旁边再加 `gt-next`。`web/gt-catalog/[locale].json` 是本地的
-JSON 交换格式（先做 `en` + 已上线的 `zh`）。`npm run i18n:gt -- export` 从词典
+JSON 交换格式（先做 `en` + 已上线的 `zh`）。`pnpm --filter stui-web run i18n:gt -- export` 从词典
 导出 catalog；`check`（挂在 `check:locales` 上）要求两者一致；`import` 只把审阅过的
 JSON 写回网站的词典 TS。`translate` 一律失败关闭，除非环境里设好 BYOK 的
 `GT_API_KEY` 和 `GT_PROJECT_ID`——这两个值绝不能提交，也绝不要把这份配置指向
@@ -105,7 +105,7 @@ JSON 写回网站的词典 TS。`translate` 一律失败关闭，除非环境里
 | 印地语 | `hi` | **planned** | #4790——已有 TUI 语言包；网站排在下一波。 |
 | 阿拉伯语 | `ar` | **deferred** | RTL 候选。在布局与排版的 QA 到位之前搁置（双向文本、镜像界面框架、数字格式）。 |
 
-每个 partial 区域设置都带完整的 52/62 键集（见 `npm run check:locales`）；
+每个 partial 区域设置都带完整的 52/62 键集（见 `pnpm --filter stui-web run check:locales`）；
 界面框架和首页是真正翻译过的，不是英文直接透传——非英文语言包里只要有成句的英文取值，
 `dictionaries.test.ts` 就会失败。本地化字符串的机翻标准与各自语言包其余部分
 相同，并且**等待母语者审核**——这一点与上面的 TUI 语言包一致。
@@ -147,7 +147,7 @@ partial 区域设置在网站上还差的范围（下一波）：首页之外的
 | 完整语言包与 `en.json` 的键对等 | `scripts/check-tui-locale-parity.py` + `crates/localization/src/lib.rs` 里的对等测试 | **Shipped**（CI Lint 任务） |
 | README 译文与 `README.md` 保持同步 | `scripts/check-readme-translations.py` | **Shipped**（CI Lint 任务） |
 | README 各区域设置链接对称 | `scripts/check-readme-locales.sh` | **Shipped**（CI Lint 任务） |
-| 网站词典覆盖除 `en` 参照之外每个有路由的区域设置 | `npm run check:locales` + `web/lib/i18n/dictionaries.test.ts` | **Shipped**（#3091，#4934 扩展到 `zh`） |
+| 网站词典覆盖除 `en` 参照之外每个有路由的区域设置 | `pnpm --filter stui-web run check:locales` + `web/lib/i18n/dictionaries.test.ts` | **Shipped**（#3091，#4934 扩展到 `zh`） |
 | 非英文的网站词典里不残留未标记的英文文案 | `web/lib/i18n/dictionaries.test.ts` 里的 `leaves no unmarked English prose in any non-English dictionary` | **Shipped**（#4934） |
 | 每个有路由的区域设置，导航/页脚路由在语言互换时保持对等 | `web/lib/docs-ia.test.ts`，跑在 `web/lib/i18n/links.ts` 上 | **Shipped**（#4934） |
 | `Accept-Language` 确定性地路由到每个有路由的区域设置 | `web/lib/i18n/detect.test.ts`（中间件委托给 `lib/i18n/detect.ts`） | **Shipped**（#3091） |
@@ -214,7 +214,7 @@ partial 区域设置在网站上还差的范围（下一波）：首页之外的
    `web/lib/i18n/dictionaries/<code>/chrome.ts` 和 `home.ts`。
 3. 基础 tag 不需要改中间件的语言检测；地区变体和 base→variant 映射都在
    `web/lib/i18n/detect.ts` 里。
-4. 运行 `cd web && npm run check:locales && npm test && npm run build`。
+4. 运行 `cd web && pnpm run check:locales && pnpm test && pnpm run build`。
 
 ### 4. 矩阵
 

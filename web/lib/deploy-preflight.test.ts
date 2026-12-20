@@ -166,7 +166,7 @@ describe("web workflow deploy trigger contract", () => {
     );
     expect(deployReminder).toContain("::notice title=Web deployment approval needed::");
     expect(deployReminder).toContain("gh workflow run web.yml");
-    expect(deployReminder).not.toContain("npm run deploy");
+    expect(deployReminder).not.toContain("pnpm run deploy");
   });
 
   it("checks out the exact dispatched revision before deploying", () => {
@@ -192,15 +192,15 @@ describe("web workflow deploy trigger contract", () => {
       readFileSync(new URL("../package.json", import.meta.url), "utf8"),
     ) as { scripts: Record<string, string> };
     const bundler = readFileSync(new URL("../wrangler.config.ts", import.meta.url), "utf8");
-    expect(scripts["build:cloudflare"].split("npm run build:opennext")).toHaveLength(2);
-    expect(scripts.deploy.indexOf("npm run build:cloudflare")).toBeLessThan(
+    expect(scripts["build:cloudflare"].split("pnpm run build:opennext")).toHaveLength(2);
+    expect(scripts.deploy.indexOf("pnpm run build:cloudflare")).toBeLessThan(
       scripts.deploy.indexOf("populateCache remote"),
     );
     expect(scripts.deploy).toMatch(/populateCache remote .* && cf deploy --prebuilt$/);
-    expect(scripts.preview).toMatch(/^npm run build:cloudflare && .*populateCache local/);
+    expect(scripts.preview).toMatch(/^pnpm run build:cloudflare && .*populateCache local/);
     expect(bundler).not.toMatch(/build\s*:/);
-    expect(deploy).toContain("run: npm run deploy");
-    expect(deploy).not.toContain("npm run build");
+    expect(deploy).toContain("run: pnpm run deploy");
+    expect(deploy).not.toContain("pnpm run build:");
   });
 
   it("preserves the website's existing storage and Worker identities in cf config", async () => {
@@ -221,7 +221,7 @@ describe("web workflow deploy trigger contract", () => {
     expect(config.exports).toEqual({ DraftClaimLock: { type: "durable-object", storage: "sqlite" } });
     expect(config.routes).toEqual([
       { pattern: "tui.selfactor.io", custom_domain: true },
-      { pattern: "tui.selfactor.io", custom_domain: true },
+      { pattern: "stui.selfactor.io", custom_domain: true },
     ]);
     expect(config.services).toEqual([{ binding: "WORKER_SELF_REFERENCE", service: "stui-web" }]);
   });

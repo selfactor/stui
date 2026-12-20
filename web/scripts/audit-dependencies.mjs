@@ -5,16 +5,18 @@ import { fileURLToPath } from 'node:url';
 import { patchBundledGlobs } from './patch-bundled-globs.mjs';
 
 export function classifyAudit(report) {
-  if (report.error || !report.vulnerabilities || !report.metadata?.vulnerabilities) throw new Error('Incomplete dependency audit');
-  const blocked = Object.keys(report.vulnerabilities);
-  if (blocked.length !== report.metadata.vulnerabilities.total) throw new Error('Dependency audit count mismatch');
-  return { upstreamFindings: report.metadata.vulnerabilities.total, blocked };
+  const counts = report.metadata?.vulnerabilities;
+  if (report.error || !report.advisories || !counts) throw new Error('Incomplete dependency audit');
+  const advisories = Object.values(report.advisories);
+  const total = counts.info + counts.low + counts.moderate + counts.high + counts.critical;
+  if (advisories.length !== total) throw new Error('Dependency audit count mismatch');
+  return { upstreamFindings: total, blocked: [...new Set(advisories.map(advisory => advisory.module_name))].sort() };
 }
 
 function main() {
   const bundledProof = patchBundledGlobs({ checkOnly: true });
-  if (!process.env.npm_execpath) throw new Error('Run through npm run audit:dependencies');
-  const result = spawnSync(process.execPath, [process.env.npm_execpath, 'audit', '--json'], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+  const result = spawnSync('pnpm', ['audit', '--json'], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, shell: process.platform === 'win32' });
+  if (result.error?.code === 'ENOENT') throw new Error('Run through pnpm run audit:dependencies');
   if (result.error || result.signal || ![0, 1].includes(result.status)) throw new Error('Dependency audit failed to complete');
   const report = JSON.parse(result.stdout);
   const at = process.argv.indexOf('--report');

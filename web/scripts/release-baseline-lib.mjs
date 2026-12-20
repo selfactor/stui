@@ -72,7 +72,7 @@ export function serializeBaseline(baseline) {
 export function checkReleaseBaseline(committedBaseline, release, derivedBaseline, { allowShallow = false } = {}) {
   const problems = [];
   if (!committedBaseline || !release || committedBaseline.tag !== release.tag) {
-    problems.push(`data/release-baseline.json is for ${committedBaseline?.tag ?? "nothing"}, the published release is ${release?.tag ?? "unknown"}; run npm run prebuild in a checkout that has the tag`);
+    problems.push(`data/release-baseline.json is for ${committedBaseline?.tag ?? "nothing"}, the published release is ${release?.tag ?? "unknown"}; run pnpm run prebuild in a checkout that has the tag`);
     return problems;
   }
   if (!derivedBaseline) {
@@ -82,7 +82,7 @@ export function checkReleaseBaseline(committedBaseline, release, derivedBaseline
     return problems;
   }
   if (serializeBaseline(derivedBaseline) !== serializeBaseline(committedBaseline)) {
-    problems.push("data/release-baseline.json differs from the tagged source; run npm run prebuild");
+    problems.push("data/release-baseline.json differs from the tagged source; run pnpm run prebuild");
   }
   return problems;
 }

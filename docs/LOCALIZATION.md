@@ -72,7 +72,7 @@ visible `(partial)` badge in the switcher; their dictionaries
 (`web/lib/i18n/dictionaries/<code>/`) cover shared chrome (masthead, nav,
 mobile menu, theme toggle, live ticker, footer, switcher) and the home page,
 held to exact key parity with the English reference by
-`npm run check:locales` and `web/lib/i18n/dictionaries.test.ts`.
+`pnpm --filter stui-web run check:locales` and `web/lib/i18n/dictionaries.test.ts`.
 Everything outside that scope renders the English page copy — a deliberate
 fallback, never a dictionary key on screen.
 
@@ -87,7 +87,7 @@ be inline TSX), and nav/footer link sets are generated once in
 **Website/docs translation pipeline (General Translation CLI, 2026-08-28).**
 Runtime stays the dictionaries above — do not add `gt-next` beside them.
 `web/gt-catalog/[locale].json` is the local JSON interchange (`en` + live
-`zh` first). `npm run i18n:gt -- export` writes catalogs from dictionaries;
+`zh` first). `pnpm --filter stui-web run i18n:gt -- export` writes catalogs from dictionaries;
 `check` (hooked from `check:locales`) requires them to match; `import`
 writes reviewed JSON back to website dictionary TS only. `translate` is
 fail-closed unless BYOK `GT_API_KEY` and `GT_PROJECT_ID` are set in the
@@ -118,7 +118,7 @@ renders another language's script by accident.
 | Arabic | `ar` | **deferred** | RTL candidate. Deferred until layout/typography QA exists (bidirectional text, mirrored chrome, number formatting). |
 
 Every partial locale carries the full 52/62 key set (see
-`npm run check:locales`); the chrome and home page are genuinely translated,
+`pnpm --filter stui-web run check:locales`); the chrome and home page are genuinely translated,
 not English pass-through — `dictionaries.test.ts` fails on an English
 prose value in a non-English pack. The localized strings are
 machine-translated to the same standard as the rest of each pack and are
@@ -163,7 +163,7 @@ what the `(partial)` badge is honest about.
 | TUI pack key parity with `en.json` (complete packs) | `scripts/check-tui-locale-parity.py` + parity tests in `crates/localization/src/lib.rs` | **Shipped** (CI Lint job) |
 | README translations stay in sync with `README.md` | `scripts/check-readme-translations.py` | **Shipped** (CI Lint job) |
 | README locale links symmetric | `scripts/check-readme-locales.sh` | **Shipped** (CI Lint job) |
-| Website dictionaries cover every routed locale except the `en` reference | `npm run check:locales` + `web/lib/i18n/dictionaries.test.ts` | **Shipped** (#3091, extended to `zh` in #4934) |
+| Website dictionaries cover every routed locale except the `en` reference | `pnpm --filter stui-web run check:locales` + `web/lib/i18n/dictionaries.test.ts` | **Shipped** (#3091, extended to `zh` in #4934) |
 | No unmarked English prose survives in a non-English website dictionary | `leaves no unmarked English prose in any non-English dictionary` in `web/lib/i18n/dictionaries.test.ts` | **Shipped** (#4934) |
 | Nav/footer routes stay in locale-swap parity for every routed locale | `web/lib/docs-ia.test.ts` over `web/lib/i18n/links.ts` | **Shipped** (#4934) |
 | Accept-Language routes deterministically to all routed locales | `web/lib/i18n/detect.test.ts` (middleware delegates to `lib/i18n/detect.ts`) | **Shipped** (#3091) |
@@ -239,7 +239,7 @@ carry an explicit `planned`/`partial`/`deferred` row in this matrix.
    following the English reference shape (`dictionaries/en/`).
 3. Middleware detection needs no change for base tags; region variants and
    base→variant mappings live in `web/lib/i18n/detect.ts`.
-4. Run `cd web && npm run check:locales && npm test && npm run build`.
+4. Run `cd web && pnpm run check:locales && pnpm test && pnpm run build`.
 
 ### 4. Matrix
 

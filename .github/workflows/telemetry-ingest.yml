@@ -23,19 +23,20 @@ jobs:
         working-directory: telemetry-ingest
     steps:
       - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: 22
-          cache: 'npm'
-          cache-dependency-path: telemetry-ingest/package-lock.json
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile --filter stui-telemetry-ingest
       - name: Run tests
-        run: npm test
+        run: pnpm test
       - name: TypeScript type check
-        run: npm run typecheck
+        run: pnpm run typecheck
       - name: Bundle check
         # `--dry-run` builds the Worker and resolves its bindings without
         # touching a Cloudflare account. It is the step that would have caught
         # the entrypoint exporting a non-callable named export.
-        run: npm run check
+        run: pnpm run check

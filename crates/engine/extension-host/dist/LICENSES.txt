@@ -30,9 +30,9 @@ Packages:
   acorn@8.18.0 (MIT)
   eventsource@3.0.7 (MIT)
   eventsource-parser@3.1.1 (MIT)
-  jose@6.2.12 (MIT)
+  jose@6.3.1 (MIT)
   js-yaml@4.3.2 (MIT)
-  pkce-challenge@5.0.1 (MIT)
+  pkce-challenge@5.0.2 (MIT)
   semver@7.8.6 (ISC)
   zod@4.6.7 (MIT)
 
@@ -1194,7 +1194,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ========================================================================
-jose@6.2.12 (MIT)
+jose@6.3.1 (MIT)
 ========================================================================
 
 The MIT License (MIT)
@@ -1246,7 +1246,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ========================================================================
-pkce-challenge@5.0.1 (MIT)
+pkce-challenge@5.0.2 (MIT)
 ========================================================================
 
 MIT License

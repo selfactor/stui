@@ -97,7 +97,7 @@ the shared checkout or create another lane to bypass the source guard.
 For each preparation slice, run the existing checks appropriate to its changed
 surface once, then record the actual result in the commit message and land owned
 paths directly on `main`. Batch coherent Rust edits before compiling. Web changes
-use `npm test && npm run check:web` from the repository root. Do not repeat a
+use `pnpm test && pnpm run check:web` from the repository root. Do not repeat a
 passed check merely to commit/push or run exhaustive local workspace builds in
 addition to the final hosted gates.
 
@@ -369,13 +369,13 @@ but GitHub's Linux runner cannot execute the Android binary as a real Termux
 user. Keep the real-device limitation in the release packet unless separate
 device evidence exists.
 
-To exercise `npm run release:check` locally as well, regenerate the local asset
+To exercise `pnpm run release:check` locally as well, regenerate the local asset
 directory with a full asset matrix fixture before starting the server:
 
 ```bash
 DEEPSEEK_TUI_PREPARE_ALL_ASSETS=1 node scripts/release/prepare-local-release-assets.js
 cd npm/stui
-DEEPSEEK_TUI_VERSION=X.Y.Z DEEPSEEK_TUI_RELEASE_BASE_URL=http://127.0.0.1:8123/ npm run release:check
+DEEPSEEK_TUI_VERSION=X.Y.Z DEEPSEEK_TUI_RELEASE_BASE_URL=http://127.0.0.1:8123/ pnpm run release:check
 ```
 
 Set `DEEPSEEK_TUI_VERSION` to the npm package version you are verifying for that local run.

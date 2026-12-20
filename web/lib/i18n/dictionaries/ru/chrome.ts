@@ -3,7 +3,7 @@ import type { ChromeDict } from "../types";
 /**
  * Russian chrome dictionary — native rewrite mirroring the current English
  * direction. Key parity with `en/chrome.ts` is enforced by
- * `npm run check:locales` and `dictionaries.test.ts`.
+ * `pnpm run check:locales` and `dictionaries.test.ts`.
  *
  * Terminology follows the TUI ru locale pack (`crates/tui/locales/ru.json`):
  * the modes Plan / Work / Operate and the permission postures

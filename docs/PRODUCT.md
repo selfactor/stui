@@ -48,9 +48,9 @@ Runtime model: source readiness is not deployment or customer acceptance.
   npm and Cargo are secondary packaging routes; migration and PATH handling
   follow `docs/INSTALL.md`. `latest` selects a published release, not the source
   candidate. Facts (version, provider count, tool count, license) are
-  derived from the repository by `npm run prebuild` into
+  derived from the repository by `pnpm --filter stui-web run prebuild` into
   `web/lib/facts.generated.ts` and must never be hand-edited.
-- Docs pages mirror `docs/*.md` in the repository; `npm run check:docs`
+- Docs pages mirror `docs/*.md` in the repository; `pnpm --filter stui-web run check:docs`
   verifies the mapping. Public vocabulary lives in
   `web/lib/content/vocabulary.ts` and `docs/public-surface-facts.json`.
 - Localised through shared dictionaries in `web/lib/i18n/dictionaries/` with

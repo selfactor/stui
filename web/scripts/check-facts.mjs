@@ -8,7 +8,7 @@
  * file is stale so the mismatch is caught before deploy.
  *
  * Usage:
- *   cd web && npm run check:facts
+ *   cd web && pnpm run check:facts
  *
  * Checked fields:
  *   version, providers, crates, sandboxBackends, defaultModel, nodeEngines,
@@ -103,7 +103,7 @@ try {
 }
 const featuresPath = resolve(__dirname, "..", "data", "features.generated.json");
 if (!existsSync(featuresPath) || JSON.stringify(JSON.parse(readFileSync(featuresPath, "utf8"))) !== JSON.stringify(deriveFeatures())) {
-  console.error("[check-facts] FAIL — generated feature registry is stale; run npm run prebuild");
+  console.error("[check-facts] FAIL — generated feature registry is stale; run pnpm run prebuild");
   process.exit(1);
 }
 
@@ -155,6 +155,6 @@ for (const d of diffs) {
 }
 
 console.error(
-  "\nRun `cd web && npm run prebuild` to regenerate facts.generated.ts, then commit the result.",
+  "\nRun `cd web && pnpm run prebuild` to regenerate facts.generated.ts, then commit the result.",
 );
 process.exit(1);

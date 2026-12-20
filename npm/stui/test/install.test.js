@@ -30,7 +30,7 @@ async function exists(file) {
 }
 
 async function withoutForcedDownload(callback) {
-  const previousSelfactor TUI = process.env.STUI_FORCE_DOWNLOAD;
+  const previousStui = process.env.STUI_FORCE_DOWNLOAD;
   const previousTui = process.env.DEEPSEEK_TUI_FORCE_DOWNLOAD;
   const previousLegacy = process.env.DEEPSEEK_FORCE_DOWNLOAD;
   delete process.env.STUI_FORCE_DOWNLOAD;
@@ -39,7 +39,7 @@ async function withoutForcedDownload(callback) {
   try {
     return await callback();
   } finally {
-    if (previousSelfactor TUI === undefined) {
+    if (previousStui === undefined) {
       delete process.env.STUI_FORCE_DOWNLOAD;
     } else {
       process.env.STUI_FORCE_DOWNLOAD = previousStui;
@@ -140,7 +140,7 @@ test("glibc preflight message is Selfactor TUI-branded and actionable", () => {
 });
 
 test("glibc preflight accepts canonical and legacy skip env vars", () => {
-  const previousSelfactor TUI = process.env.STUI_SKIP_GLIBC_CHECK;
+  const previousStui = process.env.STUI_SKIP_GLIBC_CHECK;
   const previousTui = process.env.DEEPSEEK_TUI_SKIP_GLIBC_CHECK;
   const previousLegacy = process.env.DEEPSEEK_SKIP_GLIBC_CHECK;
   delete process.env.STUI_SKIP_GLIBC_CHECK;
@@ -154,7 +154,7 @@ test("glibc preflight accepts canonical and legacy skip env vars", () => {
     process.env.DEEPSEEK_TUI_SKIP_GLIBC_CHECK = "1";
     assert.equal(glibcInternal.skipGlibcCheck(), true);
   } finally {
-    if (previousSelfactor TUI === undefined) {
+    if (previousStui === undefined) {
       delete process.env.STUI_SKIP_GLIBC_CHECK;
     } else {
       process.env.STUI_SKIP_GLIBC_CHECK = previousStui;

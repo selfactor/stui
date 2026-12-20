@@ -3107,7 +3107,7 @@ worker 转换。事件正文省略提示词、工具调用 ID、完成文本、
 验证：
 
 ```bash
-npm test --workspace @stui/runtime-sdk
+pnpm --filter @stui/runtime-sdk run test
 ```
 
 ## 智能体运行回执

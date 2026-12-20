@@ -264,6 +264,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Check Lighthouse SSH policy
         run: python3 scripts/tencent-lighthouse/test_bootstrap_ssh.py
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 22
@@ -271,15 +272,15 @@ jobs:
         run: node --test scripts/github-action/*.test.mjs
       - name: Run Runtime SDK runtime and type tests
         run: |
-          npm ci --ignore-scripts --workspace @stui/runtime-sdk
-          npm test --workspace @stui/runtime-sdk
+          pnpm install --frozen-lockfile --ignore-scripts --filter @stui/runtime-sdk
+          pnpm --filter @stui/runtime-sdk run test
       - name: Run chat-bridge suites
-        # These node --test suites run without npm ci.
+        # These node --test suites run without a pnpm install.
         run: |
           set -euo pipefail
           for bridge in bridge-core dingtalk-bridge feishu-bridge telegram-bridge wecom-bridge weixin-bridge; do
             echo "== ${bridge}"
-            (cd "integrations/${bridge}" && npm test)
+            (cd "integrations/${bridge}" && pnpm run test)
           done
 
       - name: Run extension host suites and check the committed bundle
@@ -290,10 +291,10 @@ jobs:
         run: |
           set -euo pipefail
           cd crates/engine/extension-host
-          npm ci --ignore-scripts
-          npm test
-          npm run typecheck
-          npm run build
+          pnpm install --frozen-lockfile --ignore-scripts --filter @stui/extension-host
+          pnpm run test
+          pnpm run typecheck
+          pnpm run build
           git diff --exit-code -- dist
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -307,7 +308,7 @@ jobs:
         run: |
           set -euo pipefail
           cd crates/engine/extension-host
-          npm run test:bun
+          pnpm run test:bun
 
   extension-host-runtimes:
     name: Extension host runtimes (${{ matrix.os }})
@@ -324,6 +325,7 @@ jobs:
         working-directory: crates/engine/extension-host
         shell: bash
     steps:
+      - uses: pnpm/action-setup@v4
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
@@ -331,10 +333,10 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2
         with:
           bun-version: 1.4.0
-      - run: npm ci
-      - run: npm run typecheck && npm run build
+      - run: pnpm install --frozen-lockfile --filter @stui/extension-host
+      - run: pnpm run typecheck && pnpm run build
       - name: Required Node and Bun source-host receipts
-        run: npm test && npm run test:bun
+        run: pnpm run test && pnpm run test:bun
       - name: Compile the same entry with the installed runtime and test it
         run: |
           bun_binary="$(bun -p 'process.execPath')"
@@ -360,6 +362,7 @@ jobs:
         working-directory: extensions/vscode
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           # The extension targets VS Code >=1.90, whose extension host is
@@ -367,21 +370,21 @@ jobs:
           # runtime the extension actually ships against.
           node-version: 20
       - name: Install extension dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile --filter stui-vscode
       - name: Run VS Code extension suites
         # extensions/vscode ships node --test suites (api, markdown, sse) that
         # NO workflow ran: release.yml only reads package.json for a version
         # string, so the whole client compiled and shipped without its tests or
-        # `tsc` ever running in CI. `npm test` compiles first (tsc -p ./), so
+        # `tsc` ever running in CI. `pnpm run test` compiles first (tsc -p ./), so
         # this is the type-check gate for the extension too.
-        run: npm test
+        run: pnpm run test
       # @vscode/vsce 4 is a build-only packager that requires Node >=22. The
       # extension itself still compiles and tests on Node 20 above.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 22
       - name: Package VS Code extension
-        run: npm run package
+        run: pnpm run package
 
   safety-gate:
     name: Safety gate

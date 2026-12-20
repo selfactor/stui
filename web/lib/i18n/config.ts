@@ -24,7 +24,7 @@
  * 1. Add/flip the entry in `ALL_LOCALES` below.
  * 2. Scaffold dictionaries under web/lib/i18n/dictionaries/<code>/
  *    (chrome.ts + home.ts — see dictionaries/en/ for the reference shape).
- * 3. Run `npm run check:locales` (dictionary key parity) and `npm test`.
+ * 3. Run `pnpm run check:locales` (dictionary key parity) and `pnpm test`.
  * 4. Update docs/LOCALIZATION.md.
  */
 

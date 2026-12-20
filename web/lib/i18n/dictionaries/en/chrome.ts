@@ -2,7 +2,7 @@ import type { ChromeDict } from "../types";
 
 /**
  * English reference chrome dictionary. Every other locale must match these
- * keys exactly (`npm run check:locales`, `dictionaries.test.ts`).
+ * keys exactly (`pnpm run check:locales`, `dictionaries.test.ts`).
  */
 export const chrome: ChromeDict = {
   navDocs: "Docs",
